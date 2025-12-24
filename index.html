@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Méthode Distinctive Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+<div class="app-wrapper">
+    <header class="no-print">
+        <div class="header-main">
+            <h1 class="logo">Méthode Distinctive</h1>
+            <button onclick="toggleTheme()" class="theme-btn">🌓</button>
+        </div>
+    </header>
+
+    <main class="container no-print">
+        <textarea id="inputText" oninput="colorizeText()" placeholder="ضع النص المشكل هنا..."></textarea>
+
+        <section class="settings-card">
+            <div class="control-row">
+                <div class="group">
+                    <label>الخط والحجم:</label>
+                    <select id="fontFamily" onchange="colorizeText()">
+                        <option value="'Amiri', serif">خط أميري</option>
+                        <option value="'Cairo', sans-serif">خط كايرو</option>
+                    </select>
+                    <input type="range" id="fontSizeRange" min="20" max="80" value="40" oninput="colorizeText()">
+                </div>
+                <div class="group">
+                    <label>نمط التلوين:</label>
+                    <select id="coloringStyle" onchange="colorizeText()">
+                        <option value="diacriticOnly">تلوين الحركة فقط</option>
+                        <option value="full">تلوين الحرف والحركة</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="colors-grid">
+                <div class="color-item"><label>فتحة</label><input type="color" id="fatha" value="#ff0000" onchange="colorizeText()"></div>
+                <div class="color-item"><label>ضمة</label><input type="color" id="damma" value="#0000ff" onchange="colorizeText()"></div>
+                <div class="color-item"><label>كسرة</label><input type="color" id="kasra" value="#ffcc00" onchange="colorizeText()"></div>
+                <div class="color-item"><label>سكون</label><input type="color" id="sukun" value="#808080" onchange="colorizeText()"></div>
+                <div class="color-item"><label>تنوين</label><input type="color" id="tanwin" value="#ff8800" onchange="colorizeText()"></div>
+                <div class="color-item"><label>المد</label><input type="color" id="mad" value="#9900ff" onchange="colorizeText()"></div>
+                <div class="color-item"><label>النص</label><input type="color" id="charColor" value="#000000" onchange="colorizeText()"></div>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="colorizeText()">تلوين ✨</button>
+            <button id="speakBtn" class="btn btn-voice" onclick="speakText()">استماع 🔊</button>
+            <button class="btn btn-warning" onclick="saveToApp()">حفظ 💾</button>
+            <button class="btn btn-dark" onclick="window.print()">طباعة 🖨️</button>
+        </div>
+
+        <div id="result" class="output-area"></div>
+        
+        <div class="archive-section">
+            <h3>📑 النصوص المحفوظة</h3>
+            <div id="archiveList"></div>
+        </div>
+    </main>
+
+    <div id="printArea" class="print-only"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
